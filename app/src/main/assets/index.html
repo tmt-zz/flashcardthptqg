@@ -806,13 +806,19 @@
       renderCard();
       showToast('Đã xáo trộn thẻ 🔀');
     };
-
-    // Swipe gesture
-    let touchStartX = 0;
-    $('cardScene').addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    
+    // Swipe gesture (chỉ nhận vuốt ngang rõ rệt, tránh cuộn dọc bị nhầm)
+    let touchStartX = 0, touchStartY = 0;
+    $('cardScene').addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
     $('cardScene').addEventListener('touchend', e => {
       const dx = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(dx) > 55) { dx < 0 ? nextCard() : prevCard(); }
+      const dy = e.changedTouches[0].screenY - touchStartY;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        dx < 0 ? nextCard() : prevCard();
+      }
     }, { passive: true });
 
     // Theme
