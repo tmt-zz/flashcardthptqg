@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vocab THPTQG</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #283548;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --border: rgba(148, 163, 184, 0.18);
+      --shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --border: rgba(15, 23, 42, 0.1);
+      --shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 74px;
+    }
+
+    /* Header */
+    header {
+      padding: 14px 16px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 20;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 800; font-size: 18px; letter-spacing: 0.2px; }
+    .brand span { color: var(--accent); }
+    .header-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    /* Main container */
+    main { padding: 14px 16px; flex: 1; max-width: 600px; width: 100%; margin: 0 auto; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Filter pills */
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .pill {
+      white-space: nowrap;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    /* Progress bar */
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 8px 0 6px;
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 3D Flashcard using Grid to prevent clipping on accordion open */
+    .card-scene { perspective: 1200px; margin-bottom: 16px; }
+    .card-inner {
+      display: grid;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .card-inner.flipped { transform: rotateY(180deg); }
+    .card-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      min-height: 310px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-back { transform: rotateY(180deg); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .status-dot {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .status-known { background: rgba(34, 197, 94, 0.16); color: var(--green); }
+    .status-forgot { background: rgba(245, 158, 11, 0.18); color: var(--amber); }
+
+    .word-block { text-align: center; margin: 10px 0 14px; }
+    .word-text {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0;
+      word-break: break-word;
+    }
+    .ipa-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .pos-tag {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .speak-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    .example-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      text-align: left;
+    }
+    .example-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+    .example-en { font-size: 14.5px; line-height: 1.45; margin: 0; }
+    .example-vi { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; line-height: 1.4; }
+    .tap-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    /* Back face meaning */
+    .meaning-main {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text);
+      margin: 4px 0 8px;
+    }
+    .meaning-extra {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 12px;
+    }
+    .note-box {
+      font-size: 13px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: var(--amber);
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    /* Synonyms Accordion with rotating arrow */
+    .syn-accordion {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-2);
+      margin-top: 8px;
+    }
+    .syn-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .syn-arrow {
+      display: inline-block;
+      transition: transform 0.25s ease;
+      font-size: 13px;
+      color: var(--accent);
+    }
+    .syn-accordion.open .syn-arrow {
+      transform: rotate(90deg);
+    }
+    .syn-content {
+      display: none;
+      padding: 0 14px 12px;
+      border-top: 1px solid var(--border);
+    }
+    .syn-accordion.open .syn-content { display: block; }
+    .syn-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .syn-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Controls */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-forgot { background: rgba(245, 158, 11, 0.16); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .btn-known { background: rgba(34, 197, 94, 0.16); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+    }
+    .btn-nav {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* Quiz View */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-word { font-size: 24px; font-weight: 800; text-align: center; margin: 10px 0 4px; }
+    .quiz-ipa { text-align: center; color: var(--muted); font-size: 13.5px; margin-bottom: 16px; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 10px; }
+    .quiz-opt {
+      text-align: left;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .quiz-opt.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--green); color: var(--green); }
+    .quiz-opt.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--red); color: var(--red); }
+
+    /* List View */
+    .search-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .word-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .word-item h4 { margin: 0 0 4px; font-size: 15.5px; }
+    .word-item p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+
+    /* Sync View */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .panel h3 { margin: 0 0 8px; font-size: 16px; }
+    .panel p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0284c7;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 50;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+    }
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-item span.ico { font-size: 18px; }
+    .nav-item.active { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Vocab <span>THPTQG</span></div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btnShuffle" title="Xáo trộn thẻ">🔀</button>
+      <button class="icon-btn" id="btnTheme" title="Đổi giao diện Sáng/Tối">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: FLASHCARD -->
+    <section id="view-cards" class="view active">
+      <div class="filters" id="filterBar"></div>
+      <div class="progress-row">
+        <span id="counterText">0 / 0</span>
+        <span id="statsText">Đã thuộc: 0</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="card-scene" id="cardScene">
+        <div class="card-inner" id="cardInner">
+          <!-- FRONT -->
+          <div class="card-face card-front">
+            <div>
+              <div class="card-top">
+                <span class="badge" id="frontCat">---</span>
+                <span class="status-dot" id="frontStatus"></span>
+              </div>
+              <div class="word-block">
+                <h1 class="word-text" id="wordText">Đang tải...</h1>
+                <div class="ipa-row">
+                  <span class="pos-tag" id="posText"></span>
+                  <span id="ipaText"></span>
+                </div>
+                <div>
+                  <button class="speak-btn" id="btnSpeakWord">🔊 Phát âm từ</button>
+                </div>
+              </div>
+              <div class="example-box" id="frontExBox">
+                <div class="example-label">
+                  <span>Ví dụ</span>
+                  <button class="speak-btn" id="btnSpeakEx" style="margin:0;padding:3px 8px;font-size:11px;">🔊 Nghe câu</button>
+                </div>
+                <p class="example-en" id="frontExEn"></p>
+              </div>
+            </div>
+            <div class="tap-hint">Chạm vào thẻ để xem nghĩa & từ đồng nghĩa • Vuốt để chuyển thẻ</div>
+          </div>
+
+          <!-- BACK -->
+          <div class="card-face card-back">
+            <div>
+              <div class="card-top">
+                <span class="badge" id="backWordMini">---</span>
+                <button class="speak-btn" id="btnSpeakBack" style="margin:0;padding:4px 10px;font-size:12px;">🔊 Nghe lại</button>
+              </div>
+              <div class="meaning-main" id="meaningMain"></div>
+              <p class="meaning-extra" id="meaningExtra"></p>
+              <div class="note-box" id="noteBox" style="display:none;"></div>
+              <div class="example-box">
+                <div class="example-label"><span>Dịch ví dụ</span></div>
+                <p class="example-en" id="backExEn"></p>
+                <p class="example-vi" id="backExVi"></p>
+              </div>
+
+              <!-- SYNONYMS ACCORDION -->
+              <div class="syn-accordion" id="synAccordion">
+                <button class="syn-toggle" id="synToggle" type="button">
+                  <span>Từ đồng nghĩa</span>
+                  <span class="syn-arrow">▶</span>
+                </button>
+                <div class="syn-content">
+                  <div class="syn-tags" id="synTags"></div>
+                </div>
+              </div>
+            </div>
+            <div class="tap-hint">Chạm thẻ để lật lại mặt trước</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <button class="btn btn-forgot" id="btnForgot">🔁 Hay quên</button>
+        <button class="btn btn-known" id="btnKnown">✅ Đã thuộc</button>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-nav" id="btnPrev">← Trước</button>
+        <button class="btn btn-nav" id="btnFlip" style="padding:13px 18px;">🔄 Lật</button>
+        <button class="btn btn-nav" id="btnNext">Tiếp →</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: QUIZ -->
+    <section id="view-quiz" class="view">
+      <div class="progress-row">
+        <span id="quizScore">Điểm: 0 / 0</span>
+        <button class="pill active" id="btnNewQuiz">Câu mới</button>
+      </div>
+      <div class="quiz-card">
+        <div class="badge" id="quizCat" style="display:inline-block;">---</div>
+        <div class="quiz-word" id="quizWord">---</div>
+        <div class="quiz-ipa" id="quizIpa">---</div>
+        <div style="text-align:center;margin-bottom:14px;">
+          <button class="speak-btn" id="btnSpeakQuiz" style="margin:0;">🔊 Phát âm</button>
+        </div>
+        <div class="quiz-opts" id="quizOpts"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIST -->
+    <section id="view-list" class="view">
+      <input class="search-input" id="searchInput" type="search" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt..." />
+      <div id="wordListContainer"></div>
+    </section>
+
+    <!-- TAB 4: SYNC -->
+    <section id="view-sync" class="view">
+      <div class="panel">
+        <h3>Đồng bộ từ vựng qua mạng (GitHub)</h3>
+        <p>Dán đường dẫn <b>Raw URL</b> của file <code>vocab.json</code> trên GitHub vào đây. Sau này chỉ cần thêm từ mới vào file trên GitHub rồi bấm đồng bộ, không cần build lại APK.</p>
+        <input class="search-input" id="syncUrlInput" type="url" placeholder="https://raw.githubusercontent.com/user/repo/main/app/src/main/assets/vocab.json" />
+        <button class="btn-primary" id="btnSyncNow">☁️ Đồng bộ ngay</button>
+      </div>
+      <div class="panel">
+        <h3>Thống kê học tập</h3>
+        <p id="syncStatsInfo">Tổng số thẻ: 0</p>
+        <button class="btn btn-forgot" id="btnResetProgress" style="width:100%;">Đặt lại trạng thái Đã thuộc / Hay quên</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="cards"><span class="ico">🗂️</span>Học thẻ</button>
+    <button class="nav-item" data-tab="quiz"><span class="ico">🎯</span>Trắc nghiệm</button>
+    <button class="nav-item" data-tab="list"><span class="ico">📖</span>Danh sách</button>
+    <button class="nav-item" data-tab="sync"><span class="ico">☁️</span>Đồng bộ</button>
+  </nav>
+
+  <script>
+    let allVocab = [];
+    let deck = [];
+    let currentIndex = 0;
+    let currentFilter = 'ALL';
+    let progress = JSON.parse(localStorage.getItem('vocab_progress_v1') || '{}');
+    let syncUrl = localStorage.getItem('vocab_sync_url') || '';
+    let quizCorrect = 0, quizTotal = 0, currentQuizItem = null, quizLocked = false;
+
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function speakText(text) {
+      const clean = text.replace(/\s*\(.*?\)\s*/g, ' ').replace(/[≠/+]/g, ' ').trim();
+      if (window.AndroidBridge && typeof window.AndroidBridge.speak === 'function') {
+        window.AndroidBridge.speak(clean);
+      } else if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'en-US';
+        window.speechSynthesis.speak(u);
+      } else {
+        showToast('Thiết bị không hỗ trợ phát âm');
+      }
+    }
+
+    async function initData() {
+      const cached = localStorage.getItem('vocab_remote_cache');
+      if (cached) {
+        try { allVocab = JSON.parse(cached); } catch (e) {}
+      }
+      if (!allVocab.length) {
+        if (window.AndroidBridge && typeof window.AndroidBridge.getLocalVocab === 'function') {
+          try { allVocab = JSON.parse(window.AndroidBridge.getLocalVocab()); } catch (e) {}
+        } else {
+          try {
+            const res = await fetch('./vocab.json');
+            allVocab = await res.json();
+          } catch (e) {}
+        }
+      }
+      $('syncUrlInput').value = syncUrl;
+      buildFilters();
+      applyFilter('ALL');
+      renderList();
+      updateStatsInfo();
+      if (syncUrl) syncFromRemote(true);
+    }
+
+    function buildFilters() {
+      const cats = ['ALL', 'FORGOT', ...new Set(allVocab.map(v => v.category))];
+      const labels = { ALL: 'Tất cả', FORGOT: 'Hay quên / Chưa thuộc' };
+      const bar = $('filterBar');
+      bar.innerHTML = '';
+      cats.forEach(c => {
+        const b = document.createElement('button');
+        b.className = 'pill' + (c === currentFilter ? ' active' : '');
+        b.textContent = labels[c] || c;
+        b.onclick = () => applyFilter(c);
+        bar.appendChild(b);
+      });
+    }
+
+    function applyFilter(cat) {
+      currentFilter = cat;
+      if (cat === 'ALL') {
+        deck = [...allVocab];
+      } else if (cat === 'FORGOT') {
+        deck = allVocab.filter(v => progress[v.id] !== 'known');
+        deck.sort((a, b) => (progress[a.id] === 'forgot' ? -1 : 1));
+      } else {
+        deck = allVocab.filter(v => v.category === cat);
+      }
+      currentIndex = 0;
+      buildFilters();
+      renderCard();
+    }
+
+    function renderCard() {
+      $('cardInner').classList.remove('flipped');
+      $('synAccordion').classList.remove('open');
+
+      const knownCount = allVocab.filter(v => progress[v.id] === 'known').length;
+      $('statsText').textContent = `Đã thuộc: ${knownCount}/${allVocab.length}`;
+
+      if (!deck.length) {
+        $('counterText').textContent = '0 / 0';
+        $('progressFill').style.width = '0%';
+        $('wordText').textContent = 'Đã thuộc hết mục này!';
+        $('posText').textContent = '';
+        $('ipaText').textContent = '';
+        $('frontExEn').textContent = 'Chuyển sang bộ từ khác để tiếp tục luyện tập.';
+        return;
+      }
+
+      const item = deck[currentIndex];
+      $('counterText').textContent = `${currentIndex + 1} / ${deck.length}`;
+      $('progressFill').style.width = `${((currentIndex + 1) / deck.length) * 100}%`;
+
+      $('frontCat').textContent = item.category;
+      $('backWordMini').textContent = item.word;
+      $('wordText').textContent = item.word;
+      $('posText').textContent = item.pos || '';
+      $('ipaText').textContent = item.ipa || '';
+      $('frontExEn').textContent = item.example_en;
+      $('backExEn').textContent = item.example_en;
+      $('backExVi').textContent = item.example_vi;
+      $('meaningMain').textContent = item.meaning;
+      $('meaningExtra').textContent = item.extra_meaning ? 'Mở rộng: ' + item.extra_meaning : '';
+
+      if (item.note) {
+        $('noteBox').style.display = 'block';
+        $('noteBox').textContent = '💡 Lưu ý thi: ' + item.note;
+      } else {
+        $('noteBox').style.display = 'none';
+      }
+
+      const st = progress[item.id];
+      const stEl = $('frontStatus');
+      if (st === 'known') {
+        stEl.textContent = 'Đã thuộc';
+        stEl.className = 'status-dot status-known';
+      } else if (st === 'forgot') {
+        stEl.textContent = 'Hay quên';
+        stEl.className = 'status-dot status-forgot';
+      } else {
+        stEl.textContent = '';
+        stEl.className = 'status-dot';
+      }
+
+      const synBox = $('synTags');
+      synBox.innerHTML = '';
+      if (item.synonyms && item.synonyms.length) {
+        $('synAccordion').style.display = 'block';
+        item.synonyms.forEach(s => {
+          const tag = document.createElement('span');
+          tag.className = 'syn-tag';
+          tag.textContent = s;
+          tag.onclick = (e) => { e.stopPropagation(); speakText(s); };
+          synBox.appendChild(tag);
+        });
+      } else {
+        $('synAccordion').style.display = 'none';
+      }
+    }
+
+    function markStatus(status) {
+      if (!deck.length) return;
+      const item = deck[currentIndex];
+      progress[item.id] = status;
+      localStorage.setItem('vocab_progress_v1', JSON.stringify(progress));
+      showToast(status === 'known' ? 'Đã đánh dấu: Thuộc ✅' : 'Đã đưa vào nhóm Hay quên 🔁');
+      updateStatsInfo();
+      nextCard();
+    }
+
+    function nextCard() {
+      if (!deck.length) return;
+      currentIndex = (currentIndex + 1) % deck.length;
+      renderCard();
+    }
+    function prevCard() {
+      if (!deck.length) return;
+      currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+      renderCard();
+    }
+
+    // Card interactions
+    $('cardInner').onclick = () => $('cardInner').classList.toggle('flipped');
+    $('btnFlip').onclick = () => $('cardInner').classList.toggle('flipped');
+    $('synToggle').onclick = (e) => {
+      e.stopPropagation();
+      $('synAccordion').classList.toggle('open');
+    };
+    $('synAccordion').onclick = (e) => e.stopPropagation();
+    $('btnSpeakWord').onclick = (e) => { e.stopPropagation(); if (deck[currentIndex]) speakText(deck[currentIndex].word); };
+    $('btnSpeakBack').onclick = (e) => { e.stopPropagation(); if (deck[currentIndex]) speakText(deck[currentIndex].word); };
+    $('btnSpeakEx').onclick = (e) => { e.stopPropagation(); if (deck[currentIndex]) speakText(deck[currentIndex].example_en); };
+    $('btnKnown').onclick = () => markStatus('known');
+    $('btnForgot').onclick = () => markStatus('forgot');
+    $('btnNext').onclick = nextCard;
+    $('btnPrev').onclick = prevCard;
+
+    $('btnShuffle').onclick = () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      currentIndex = 0;
+      renderCard();
+      showToast('Đã xáo trộn thẻ 🔀');
+    };
+
+    // Swipe gesture
+    let touchStartX = 0;
+    $('cardScene').addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    $('cardScene').addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 55) { dx < 0 ? nextCard() : prevCard(); }
+    }, { passive: true });
+
+    // Theme
+    if (localStorage.getItem('vocab_theme') === 'light') {
+      document.body.classList.add('light');
+      $('btnTheme').textContent = '☀️';
+    }
+    $('btnTheme').onclick = () => {
+      const isLight = document.body.classList.toggle('light');
+      $('btnTheme').textContent = isLight ? '☀️' : '🌙';
+      localStorage.setItem('vocab_theme', isLight ? 'light' : 'dark');
+    };
+
+    // Quiz
+    function loadQuizQuestion() {
+      if (allVocab.length < 4) return;
+      quizLocked = false;
+      const pool = [...allVocab];
+      const ans = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+      currentQuizItem = ans;
+      const distractors = [];
+      while (distractors.length < 3 && pool.length) {
+        distractors.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+      }
+      const options = [ans, ...distractors].sort(() => Math.random() - 0.5);
+
+      $('quizCat').textContent = ans.category;
+      $('quizWord').textContent = ans.word;
+      $('quizIpa').textContent = `${ans.pos || ''} ${ans.ipa || ''}`;
+      const wrap = $('quizOpts');
+      wrap.innerHTML = '';
+      options.forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'quiz-opt';
+        b.textContent = opt.meaning;
+        b.onclick = () => {
+          if (quizLocked) return;
+          quizLocked = true;
+          quizTotal++;
+          if (opt.id === ans.id) {
+            quizCorrect++;
+            b.classList.add('correct');
+          } else {
+            b.classList.add('wrong');
+            [...wrap.children].forEach((btn, idx) => {
+              if (options[idx].id === ans.id) btn.classList.add('correct');
+            });
+          }
+          $('quizScore').textContent = `Điểm: ${quizCorrect} / ${quizTotal}`;
+        };
+        wrap.appendChild(b);
+      });
+    }
+    $('btnNewQuiz').onclick = loadQuizQuestion;
+    $('btnSpeakQuiz').onclick = () => { if (currentQuizItem) speakText(currentQuizItem.word); };
+
+    // List
+    function renderList(keyword = '') {
+      const q = keyword.trim().toLowerCase();
+      const filtered = allVocab.filter(v =>
+        v.word.toLowerCase().includes(q) ||
+        v.meaning.toLowerCase().includes(q) ||
+        (v.extra_meaning || '').toLowerCase().includes(q)
+      );
+      const wrap = $('wordListContainer');
+      wrap.innerHTML = '';
+      filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'word-item';
+        div.innerHTML = `
+          <div style="flex:1">
+            <h4>${item.word} <span style="font-weight:500;font-size:12px;color:var(--accent)">${item.ipa || ''}</span></h4>
+            <p><b>${item.meaning}</b>${item.extra_meaning ? ' • ' + item.extra_meaning : ''}</p>
+          </div>
+          <button class="icon-btn" style="flex-shrink:0">🔊</button>
+        `;
+        div.querySelector('button').onclick = (e) => { e.stopPropagation(); speakText(item.word); };
+        div.onclick = () => {
+          switchTab('cards');
+          applyFilter('ALL');
+          currentIndex = deck.findIndex(x => x.id === item.id);
+          if (currentIndex < 0) currentIndex = 0;
+          renderCard();
+        };
+        wrap.appendChild(div);
+      });
+    }
+    $('searchInput').addEventListener('input', e => renderList(e.target.value));
+
+    // Sync
+    async function syncFromRemote(silent = false) {
+      const url = $('syncUrlInput').value.trim();
+      if (!url) { if (!silent) showToast('Vui lòng nhập đường dẫn vocab.json'); return; }
+      try {
+        const res = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) throw new Error('Dữ liệu không hợp lệ');
+        allVocab = data;
+        localStorage.setItem('vocab_remote_cache', JSON.stringify(data));
+        localStorage.setItem('vocab_sync_url', url);
+        syncUrl = url;
+        applyFilter('ALL');
+        renderList();
+        updateStatsInfo();
+        if (!silent) showToast(`Đồng bộ thành công ${data.length} từ ☁️`);
+      } catch (e) {
+        if (!silent) showToast('Không thể đồng bộ: kiểm tra lại link Raw URL');
+      }
+    }
+    $('btnSyncNow').onclick = () => syncFromRemote(false);
+    $('btnResetProgress').onclick = () => {
+      progress = {};
+      localStorage.removeItem('vocab_progress_v1');
+      renderCard();
+      updateStatsInfo();
+      showToast('Đã đặt lại tiến độ học');
+    };
+
+    function updateStatsInfo() {
+      const k = allVocab.filter(v => progress[v.id] === 'known').length;
+      const f = allVocab.filter(v => progress[v.id] === 'forgot').length;
+      $('syncStatsInfo').textContent = `Tổng số thẻ: ${allVocab.length} • Đã thuộc: ${k} • Hay quên: ${f}`;
+    }
+
+    // Tabs
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      $('view-' + tab).classList.add('active');
+      document.querySelector(`.nav-item[data-tab="${tab}"]`).classList.add('active');
+      if (tab === 'quiz' && !currentQuizItem) loadQuizQuestion();
+    }
+    document.querySelectorAll('.nav-item').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+    initData();
+  </script>
+</body>
+</html>
