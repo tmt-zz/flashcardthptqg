@@ -1,9 +1,9 @@
 [
   {
     "id": 1,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "plenty (of)",
-    "pos": "pron / det",
+    "pos": "structure",
     "ipa": "/ˈplenti əv/",
     "meaning": "nhiều, dồi dào (KHÔNG có 'a' phía trước)",
     "extra_meaning": "đủ và dư thừa cho cả danh từ đếm được số nhiều lẫn không đếm được",
@@ -14,7 +14,7 @@
   },
   {
     "id": 2,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "don't mind + V-ing",
     "pos": "structure",
     "ipa": "/doʊnt maɪnd/",
@@ -26,7 +26,7 @@
   },
   {
     "id": 3,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "try + to V",
     "pos": "structure",
     "ipa": "/traɪ tuː/",
@@ -39,7 +39,7 @@
   },
   {
     "id": 4,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "try + V-ing",
     "pos": "structure",
     "ipa": "/traɪ/",
@@ -52,7 +52,7 @@
   },
   {
     "id": 5,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "decide + to V",
     "pos": "structure",
     "ipa": "/dɪˈsaɪd tuː/",
@@ -64,7 +64,7 @@
   },
   {
     "id": 6,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "the last one + to V",
     "pos": "structure",
     "ipa": "/ðə læst wʌn tuː/",
@@ -76,7 +76,7 @@
   },
   {
     "id": 7,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "involve + V-ing",
     "pos": "structure",
     "ipa": "/ɪnˈvɑːlv/",
@@ -88,7 +88,7 @@
   },
   {
     "id": 8,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "consider + V-ing",
     "pos": "structure",
     "ipa": "/kənˈsɪdər/",
@@ -100,7 +100,7 @@
   },
   {
     "id": 9,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "arranged in",
     "pos": "collocation",
     "ipa": "/əˈreɪndʒd ɪn/",
@@ -112,7 +112,7 @@
   },
   {
     "id": 10,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "in advance",
     "pos": "idiom",
     "ipa": "/ɪn ədˈvæns/",
@@ -125,7 +125,7 @@
   },
   {
     "id": 11,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "go ahead",
     "pos": "phr.v",
     "ipa": "/ɡoʊ əˈhed/",
@@ -137,7 +137,7 @@
   },
   {
     "id": 12,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "commence with",
     "pos": "v + prep",
     "ipa": "/kəˈmens wɪð/",
@@ -149,7 +149,7 @@
   },
   {
     "id": 13,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "record of",
     "pos": "n + prep",
     "ipa": "/ˈrekərd əv/",
@@ -161,7 +161,7 @@
   },
   {
     "id": 14,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Liên từ",
     "word": "whereas",
     "pos": "conj",
     "ipa": "/ˌwerˈæz/",
@@ -173,7 +173,7 @@
   },
   {
     "id": 15,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Liên từ",
     "word": "given that",
     "pos": "conj",
     "ipa": "/ˈɡɪvn ðæt/",
@@ -185,7 +185,7 @@
   },
   {
     "id": 16,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Liên từ",
     "word": "provided that",
     "pos": "conj",
     "ipa": "/prəˈvaɪdɪd ðæt/",
@@ -197,7 +197,7 @@
   },
   {
     "id": 17,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Liên từ",
     "word": "as long as",
     "pos": "conj",
     "ipa": "/æz lɔːŋ æz/",
@@ -209,7 +209,7 @@
   },
   {
     "id": 18,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Liên từ",
     "word": "in view of",
     "pos": "prep",
     "ipa": "/ɪn vjuː əv/",
@@ -221,7 +221,7 @@
   },
   {
     "id": 19,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Liên từ",
     "word": "apart from",
     "pos": "prep",
     "ipa": "/əˈpɑːrt frəm/",
@@ -233,7 +233,7 @@
   },
   {
     "id": 20,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Liên từ",
     "word": "meanwhile",
     "pos": "adv",
     "ipa": "/ˈmiːnwaɪl/",
@@ -245,7 +245,7 @@
   },
   {
     "id": 21,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Liên từ",
     "word": "throughout",
     "pos": "prep / adv",
     "ipa": "/θruːˈaʊt/",
@@ -257,7 +257,7 @@
   },
   {
     "id": 22,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Liên từ",
     "word": "amidst",
     "pos": "prep",
     "ipa": "/əˈmɪdst/",
@@ -270,7 +270,7 @@
   },
   {
     "id": 23,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Liên từ",
     "word": "however / yet / nevertheless / nonetheless",
     "pos": "adv / conj",
     "ipa": "/ˌnevərðəˈles/",
@@ -282,19 +282,19 @@
   },
   {
     "id": 24,
-    "category": "Cấu trúc & Liên từ",
+    "category": "Liên từ",
     "word": "simultaneously",
     "pos": "adv",
     "ipa": "/ˌsaɪmlˈteɪniəsli/",
     "meaning": "đồng thời, xảy ra cùng lúc",
-    "extra_meaning": "diễn ra vào chính xác một thời điểm",
+    "extra_meaning": "diễn tả hai sự việc diễn ra vào chính xác một thời điểm",
     "example_en": "The two concerts were broadcast simultaneously on TV.",
     "example_vi": "Hai buổi hòa nhạc được phát sóng đồng thời trên truyền hình.",
     "synonyms": ["at the same time", "concurrently", "together", "in unison"]
   },
   {
     "id": 25,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "take off",
     "pos": "phr.v",
     "ipa": "/teɪk ɔːf/",
@@ -306,19 +306,20 @@
   },
   {
     "id": 26,
-    "category": "Giới từ & Cụm động từ",
-    "word": "relevant (≠ irrelevant)",
+    "category": "Từ vựng bình thường",
+    "word": "relevant",
     "pos": "adj",
     "ipa": "/ˈreləvənt/",
-    "meaning": "liên quan, thích hợp (trái nghĩa: không liên quan)",
+    "meaning": "liên quan, thích hợp, sát với vấn đề",
     "extra_meaning": "thường đi với giới từ 'to' (relevant to sth)",
     "example_en": "Make sure your answer is relevant to the question.",
     "example_vi": "Hãy đảm bảo câu trả lời của bạn liên quan đến câu hỏi.",
-    "synonyms": ["pertinent", "applicable", "related", "connected"]
+    "synonyms": ["pertinent", "applicable", "related", "connected"],
+    "antonyms": ["irrelevant", "unrelated", "immaterial", "extraneous"]
   },
   {
     "id": 27,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "engage someone in sth",
     "pos": "phr.v",
     "ipa": "/ɪnˈɡeɪdʒ/",
@@ -330,7 +331,7 @@
   },
   {
     "id": 28,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "engage in sth",
     "pos": "phr.v",
     "ipa": "/ɪnˈɡeɪdʒ ɪn/",
@@ -342,7 +343,7 @@
   },
   {
     "id": 29,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "engage with",
     "pos": "phr.v",
     "ipa": "/ɪnˈɡeɪdʒ wɪð/",
@@ -354,7 +355,7 @@
   },
   {
     "id": 30,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Liên từ",
     "word": "except for",
     "pos": "prep",
     "ipa": "/ɪkˈsept fɔːr/",
@@ -366,7 +367,7 @@
   },
   {
     "id": 31,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "stem from",
     "pos": "phr.v",
     "ipa": "/stem frəm/",
@@ -378,7 +379,7 @@
   },
   {
     "id": 32,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "be rooted in",
     "pos": "phr.v",
     "ipa": "/ˈruːtɪd ɪn/",
@@ -390,7 +391,7 @@
   },
   {
     "id": 33,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "originate from",
     "pos": "v + prep",
     "ipa": "/əˈrɪdʒɪneɪt frəm/",
@@ -402,7 +403,7 @@
   },
   {
     "id": 34,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "date back to",
     "pos": "phr.v",
     "ipa": "/deɪt bæk tuː/",
@@ -414,7 +415,7 @@
   },
   {
     "id": 35,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "lay out",
     "pos": "phr.v",
     "ipa": "/leɪ aʊt/",
@@ -426,7 +427,7 @@
   },
   {
     "id": 36,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "put forward",
     "pos": "phr.v",
     "ipa": "/pʊt ˈfɔːrwərd/",
@@ -438,7 +439,7 @@
   },
   {
     "id": 37,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "come up with",
     "pos": "phr.v",
     "ipa": "/kʌm ʌp wɪð/",
@@ -450,7 +451,7 @@
   },
   {
     "id": 38,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "bring about",
     "pos": "phr.v",
     "ipa": "/brɪŋ əˈbaʊt/",
@@ -462,7 +463,7 @@
   },
   {
     "id": 39,
-    "category": "Giới từ & Cụm động từ",
+    "category": "Cụm động từ & Cấu trúc",
     "word": "merge with / into",
     "pos": "v + prep",
     "ipa": "/mɜːrdʒ/",
@@ -474,7 +475,7 @@
   },
   {
     "id": 40,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "deliberate",
     "pos": "adj / v",
     "ipa": "/dɪˈlɪbərət/",
@@ -482,11 +483,12 @@
     "extra_meaning": "(adj) thận trọng, từ tốn; (v) cân nhắc, bàn bạc kỹ lưỡng",
     "example_en": "It was a deliberate attempt to mislead the audience.",
     "example_vi": "Đó là một hành động cố ý nhằm đánh lừa khán giả.",
-    "synonyms": ["intentional", "purposeful", "planned", "calculated"]
+    "synonyms": ["intentional", "purposeful", "planned", "calculated"],
+    "antonyms": ["accidental", "unintentional", "unplanned", "inadvertent"]
   },
   {
     "id": 41,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "beyond",
     "pos": "prep / adv",
     "ipa": "/bɪˈjɑːnd/",
@@ -494,11 +496,12 @@
     "extra_meaning": "ở phía bên kia; ngoài tầm kiểm soát/hiểu biết (beyond control/recognition)",
     "example_en": "The final score was beyond everyone's expectations.",
     "example_vi": "Điểm số cuối cùng vượt xa kỳ vọng của mọi người.",
-    "synonyms": ["past", "exceeding", "outside", "surpassing"]
+    "synonyms": ["past", "exceeding", "outside", "surpassing"],
+    "antonyms": ["within", "inside", "below", "short of"]
   },
   {
     "id": 42,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "nostalgia",
     "pos": "n",
     "ipa": "/nɑːˈstældʒə/",
@@ -506,11 +509,12 @@
     "extra_meaning": "cảm giác luyến tiếc xen lẫn vui buồn khi nhớ về thời đã qua",
     "example_en": "Old school photos always fill me with nostalgia.",
     "example_vi": "Những bức ảnh thời đi học luôn khiến tôi tràn ngập nỗi hoài niệm.",
-    "synonyms": ["reminiscence", "longing", "wistfulness", "homesickness"]
+    "synonyms": ["reminiscence", "longing", "wistfulness", "homesickness"],
+    "antonyms": ["indifference", "detachment", "anticipation", "apathy"]
   },
   {
     "id": 43,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "keenly",
     "pos": "adv",
     "ipa": "/ˈkiːnli/",
@@ -518,11 +522,12 @@
     "extra_meaning": "sắc sảo, nhiệt tình, tha thiết (keenly aware: nhận thức sâu sắc)",
     "example_en": "She is keenly aware of the competition ahead.",
     "example_vi": "Cô ấy nhận thức rất sâu sắc về sự cạnh tranh phía trước.",
-    "synonyms": ["deeply", "acutely", "intensely", "eagerly"]
+    "synonyms": ["deeply", "acutely", "intensely", "eagerly"],
+    "antonyms": ["faintly", "mildly", "indifferently", "slightly"]
   },
   {
     "id": 44,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "vaguely",
     "pos": "adv",
     "ipa": "/ˈveɪɡli/",
@@ -530,11 +535,12 @@
     "extra_meaning": "không rõ ràng, mang máng (vaguely remember: nhớ mang máng)",
     "example_en": "I vaguely remember meeting him two years ago.",
     "example_vi": "Tôi nhớ mang máng là đã gặp anh ấy hai năm trước.",
-    "synonyms": ["dimly", "faintly", "indistinctly", "unclearly"]
+    "synonyms": ["dimly", "faintly", "indistinctly", "unclearly"],
+    "antonyms": ["clearly", "vividly", "distinctly", "precisely"]
   },
   {
     "id": 45,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "loosely",
     "pos": "adv",
     "ipa": "/ˈluːsli/",
@@ -543,11 +549,12 @@
     "note": "Chú ý chính tả có chữ 'e': l-o-o-s-e-l-y.",
     "example_en": "The movie is loosely based on a true story.",
     "example_vi": "Bộ phim được xây dựng phỏng theo một câu chuyện có thật.",
-    "synonyms": ["roughly", "broadly", "flexibly", "slackly"]
+    "synonyms": ["roughly", "broadly", "flexibly", "slackly"],
+    "antonyms": ["tightly", "strictly", "rigidly", "closely"]
   },
   {
     "id": 46,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "mildly",
     "pos": "adv",
     "ipa": "/ˈmaɪldli/",
@@ -555,11 +562,12 @@
     "extra_meaning": "ở mức độ nhẹ, không gay gắt (to put it mildly: nói giảm nói tránh)",
     "example_en": "He was only mildly surprised by the sudden news.",
     "example_vi": "Anh ấy chỉ hơi ngạc nhiên nhẹ trước tin tức bất ngờ đó.",
-    "synonyms": ["slightly", "gently", "moderately", "softly"]
+    "synonyms": ["slightly", "gently", "moderately", "softly"],
+    "antonyms": ["strongly", "severely", "harshly", "intensely"]
   },
   {
     "id": 47,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "prospective",
     "pos": "adj",
     "ipa": "/prəˈspektɪv/",
@@ -567,11 +575,12 @@
     "extra_meaning": "dự kiến sẽ trở thành (prospective students: thí sinh/sinh viên tương lai)",
     "example_en": "The university held an open day for prospective students.",
     "example_vi": "Trường đại học tổ chức ngày hội tư vấn cho các sinh viên tương lai.",
-    "synonyms": ["potential", "future", "upcoming", "likely"]
+    "synonyms": ["potential", "future", "upcoming", "likely"],
+    "antonyms": ["retrospective", "past", "former", "previous"]
   },
   {
     "id": 48,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "retrospective",
     "pos": "adj / n",
     "ipa": "/ˌretrəˈspektɪv/",
@@ -579,11 +588,12 @@
     "extra_meaning": "(luật) có hiệu lực hồi tố; (n) triển lãm tổng kết sự nghiệp",
     "example_en": "They published a retrospective review of the past decade.",
     "example_vi": "Họ xuất bản một bài tổng kết nhìn lại thập kỷ vừa qua.",
-    "synonyms": ["backward-looking", "reflective", "nostalgic", "historical"]
+    "synonyms": ["backward-looking", "reflective", "nostalgic", "historical"],
+    "antonyms": ["prospective", "forward-looking", "future", "anticipatory"]
   },
   {
     "id": 49,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "divert",
     "pos": "v",
     "ipa": "/daɪˈvɜːrt/",
@@ -591,11 +601,12 @@
     "extra_meaning": "đánh lạc hướng sự chú ý; chuyển nguồn lực/ngân sách sang mục đích khác",
     "example_en": "Police had to divert traffic away from the flooded street.",
     "example_vi": "Cảnh sát phải phân luồng chuyển hướng xe khỏi con đường bị ngập.",
-    "synonyms": ["redirect", "deflect", "reroute", "distract"]
+    "synonyms": ["redirect", "deflect", "reroute", "distract"],
+    "antonyms": ["maintain", "focus", "concentrate", "keep on course"]
   },
   {
     "id": 50,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "excessively",
     "pos": "adv",
     "ipa": "/ɪkˈsesɪvli/",
@@ -603,11 +614,12 @@
     "extra_meaning": "vượt xa mức bình thường hoặc cần thiết",
     "example_en": "Drinking coffee excessively at night can harm your health.",
     "example_vi": "Uống cà phê quá mức vào ban đêm có thể gây hại cho sức khỏe.",
-    "synonyms": ["overly", "unduly", "extremely", "immoderately"]
+    "synonyms": ["overly", "unduly", "extremely", "immoderately"],
+    "antonyms": ["moderately", "reasonably", "minimally", "scarcely"]
   },
   {
     "id": 51,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "rationale",
     "pos": "n",
     "ipa": "/ˌræʃəˈnæl/",
@@ -615,11 +627,12 @@
     "extra_meaning": "tập hợp các lập luận giải thích vì sao đưa ra một quyết định hay chính sách",
     "example_en": "Can you explain the rationale behind this new rule?",
     "example_vi": "Bạn có thể giải thích cơ sở lý luận đằng sau quy định mới này không?",
-    "synonyms": ["reasoning", "justification", "logic", "grounds"]
+    "synonyms": ["reasoning", "justification", "logic", "grounds"],
+    "antonyms": ["irrationality", "whim", "impulse", "baselessness"]
   },
   {
     "id": 52,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "allocate",
     "pos": "v",
     "ipa": "/ˈæləkeɪt/",
@@ -627,11 +640,12 @@
     "extra_meaning": "chia tiền bạc, thời gian hoặc tài nguyên cho từng mục đích cụ thể",
     "example_en": "Try to allocate at least one hour a day to English vocabulary.",
     "example_vi": "Hãy cố phân bổ ít nhất một giờ mỗi ngày cho từ vựng tiếng Anh.",
-    "synonyms": ["assign", "distribute", "allot", "earmark"]
+    "synonyms": ["assign", "distribute", "allot", "earmark"],
+    "antonyms": ["withhold", "retain", "keep", "hoard"]
   },
   {
     "id": 53,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "undercut",
     "pos": "v",
     "ipa": "/ˌʌndərˈkʌt/",
@@ -639,11 +653,12 @@
     "extra_meaning": "bán rẻ hơn đối thủ để cạnh tranh; làm giảm hiệu lực của lập luận/chính sách",
     "example_en": "Cheap imports undercut local manufacturers.",
     "example_vi": "Hàng nhập khẩu giá rẻ làm suy yếu các nhà sản xuất trong nước.",
-    "synonyms": ["undermine", "weaken", "underprice", "erode"]
+    "synonyms": ["undermine", "weaken", "underprice", "erode"],
+    "antonyms": ["strengthen", "support", "boost", "reinforce"]
   },
   {
     "id": 54,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "persist",
     "pos": "v",
     "ipa": "/pərˈsɪst/",
@@ -651,11 +666,12 @@
     "extra_meaning": "tiếp tục làm dù gặp khó khăn (persist in doing sth); kéo dài không dứt",
     "example_en": "If the headache persists, you should see a doctor.",
     "example_vi": "Nếu cơn đau đầu vẫn kéo dài dai dẳng, bạn nên đi khám bác sĩ.",
-    "synonyms": ["persevere", "endure", "continue", "linger"]
+    "synonyms": ["persevere", "endure", "continue", "linger"],
+    "antonyms": ["cease", "stop", "give up", "quit"]
   },
   {
     "id": 55,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "judgment",
     "pos": "n",
     "ipa": "/ˈdʒʌdʒmənt/",
@@ -663,11 +679,12 @@
     "extra_meaning": "khả năng đưa ra quyết định sáng suốt; phán quyết của tòa án",
     "example_en": "Never rush to pass judgment without knowing all the facts.",
     "example_vi": "Đừng bao giờ vội đưa ra phán xét khi chưa biết hết sự thật.",
-    "synonyms": ["assessment", "evaluation", "verdict", "discernment"]
+    "synonyms": ["assessment", "evaluation", "verdict", "discernment"],
+    "antonyms": ["misjudgment", "bias", "recklessness", "folly"]
   },
   {
     "id": 56,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "intuition",
     "pos": "n",
     "ipa": "/ˌɪntuˈɪʃn/",
@@ -675,11 +692,12 @@
     "extra_meaning": "khả năng cảm nhận đúng ngay lập tức mà không cần suy luận logic dài dòng",
     "example_en": "She trusted her intuition and chose the right answer.",
     "example_vi": "Cô ấy tin vào trực giác của mình và đã chọn đúng đáp án.",
-    "synonyms": ["instinct", "gut feeling", "hunch", "insight"]
+    "synonyms": ["instinct", "gut feeling", "hunch", "insight"],
+    "antonyms": ["logic", "reasoning", "analysis", "calculation"]
   },
   {
     "id": 57,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "determination",
     "pos": "n",
     "ipa": "/dɪˌtɜːrmɪˈneɪʃn/",
@@ -688,11 +706,12 @@
     "note": "Trong đề thi nghĩa phổ biến nhất là 'sự quyết tâm' (khác 'decision' = quyết định).",
     "example_en": "With strong determination, he overcame every obstacle.",
     "example_vi": "Với sự quyết tâm mạnh mẽ, cậu ấy đã vượt qua mọi trở ngại.",
-    "synonyms": ["resolve", "perseverance", "willpower", "resolution"]
+    "synonyms": ["resolve", "perseverance", "willpower", "resolution"],
+    "antonyms": ["hesitation", "indecision", "apathy", "weakness"]
   },
   {
     "id": 58,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "curb",
     "pos": "v / n",
     "ipa": "/kɜːrb/",
@@ -700,11 +719,12 @@
     "extra_meaning": "(v) kiểm soát không cho cái xấu lan rộng; (n) lề đường, biện pháp hạn chế",
     "example_en": "The city introduced new laws to curb air pollution.",
     "example_vi": "Thành phố ban hành luật mới nhằm kìm hãm ô nhiễm không khí.",
-    "synonyms": ["restrain", "restrict", "check", "contain"]
+    "synonyms": ["restrain", "restrict", "check", "contain"],
+    "antonyms": ["encourage", "promote", "unleash", "stimulate"]
   },
   {
     "id": 59,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "compatible",
     "pos": "adj",
     "ipa": "/kəmˈpætəbl/",
@@ -712,23 +732,25 @@
     "extra_meaning": "có thể dùng chung hoặc cùng tồn tại hài hòa (compatible with)",
     "example_en": "This app is compatible with all modern Android phones.",
     "example_vi": "Ứng dụng này tương thích với mọi điện thoại Android đời mới.",
-    "synonyms": ["consistent", "harmonious", "well-matched", "interoperable"]
+    "synonyms": ["consistent", "harmonious", "well-matched", "interoperable"],
+    "antonyms": ["incompatible", "conflicting", "mismatched", "contradictory"]
   },
   {
     "id": 60,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "tangible",
     "pos": "adj",
     "ipa": "/ˈtændʒəbl/",
     "meaning": "hữu hình, có thật, hiển nhiên, rõ ràng, xác thực",
-    "extra_meaning": "có thể chạm vào hoặc nhìn thấy kết quả đo lường được (trái nghĩa: intangible)",
+    "extra_meaning": "có thể chạm vào hoặc nhìn thấy kết quả đo lường được",
     "example_en": "Hard work always brings tangible results over time.",
     "example_vi": "Sự chăm chỉ luôn mang lại những kết quả rõ ràng theo thời gian.",
-    "synonyms": ["concrete", "palpable", "real", "substantial"]
+    "synonyms": ["concrete", "palpable", "real", "substantial"],
+    "antonyms": ["intangible", "abstract", "elusive", "unreal"]
   },
   {
     "id": 61,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "outcome",
     "pos": "n",
     "ipa": "/ˈaʊtkʌm/",
@@ -736,11 +758,12 @@
     "extra_meaning": "kết cục cuối cùng của một quá trình, kỳ thi hay cuộc đàm phán",
     "example_en": "We are eagerly waiting for the outcome of the competition.",
     "example_vi": "Chúng tôi đang háo hức chờ đợi kết quả của cuộc thi.",
-    "synonyms": ["result", "consequence", "upshot", "end result"]
+    "synonyms": ["result", "consequence", "upshot", "end result"],
+    "antonyms": ["cause", "origin", "source", "beginning"]
   },
   {
     "id": 62,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "tenuous",
     "pos": "adj",
     "ipa": "/ˈtenjuəs/",
@@ -748,11 +771,12 @@
     "extra_meaning": "thiếu thuyết phục hoặc ít cơ sở (a tenuous link: mối liên hệ mong manh)",
     "example_en": "The connection between the two events seems very tenuous.",
     "example_vi": "Mối liên hệ giữa hai sự kiện này có vẻ rất mong manh.",
-    "synonyms": ["weak", "flimsy", "fragile", "insubstantial"]
+    "synonyms": ["weak", "flimsy", "fragile", "insubstantial"],
+    "antonyms": ["strong", "solid", "substantial", "convincing"]
   },
   {
     "id": 63,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "comprehensive",
     "pos": "adj",
     "ipa": "/ˌkɑːmprɪˈhensɪv/",
@@ -760,11 +784,12 @@
     "extra_meaning": "bao gồm tất cả hoặc gần như toàn bộ các khía cạnh cần thiết",
     "example_en": "This book offers a comprehensive guide to English grammar.",
     "example_vi": "Cuốn sách này cung cấp hướng dẫn toàn diện về ngữ pháp tiếng Anh.",
-    "synonyms": ["thorough", "exhaustive", "complete", "all-inclusive"]
+    "synonyms": ["thorough", "exhaustive", "complete", "all-inclusive"],
+    "antonyms": ["partial", "incomplete", "limited", "narrow"]
   },
   {
     "id": 64,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "oversight",
     "pos": "n",
     "ipa": "/ˈoʊvərsaɪt/",
@@ -773,11 +798,12 @@
     "note": "Từ mang 2 nghĩa đối lập rất hay bẫy trong đề đọc hiểu THPTQG!",
     "example_en": "Her name was left off the list due to a simple oversight.",
     "example_vi": "Tên cô ấy bị sót khỏi danh sách chỉ vì một sự sơ suất nhỏ.",
-    "synonyms": ["supervision", "surveillance", "omission", "blunder"]
+    "synonyms": ["supervision", "surveillance", "omission", "blunder"],
+    "antonyms": ["neglect (≠ giám sát)", "vigilance (≠ sơ suất)", "accuracy", "precision"]
   },
   {
     "id": 65,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "salient",
     "pos": "adj",
     "ipa": "/ˈseɪliənt/",
@@ -785,11 +811,12 @@
     "extra_meaning": "dễ thấy và quan trọng nhất trong một báo cáo hay vấn đề (salient points)",
     "example_en": "Let me summarize the salient points of the article.",
     "example_vi": "Để tôi tóm tắt những điểm nổi bật nhất của bài báo.",
-    "synonyms": ["prominent", "notable", "striking", "key"]
+    "synonyms": ["prominent", "notable", "striking", "key"],
+    "antonyms": ["insignificant", "minor", "obscure", "inconspicuous"]
   },
   {
     "id": 66,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "detractor",
     "pos": "n",
     "ipa": "/dɪˈtræktər/",
@@ -797,23 +824,25 @@
     "extra_meaning": "kẻ gièm pha, cố tình hạ thấp giá trị của ai/cái gì",
     "example_en": "Despite his detractors, the coach led the team to victory.",
     "example_vi": "Bất chấp những người phản đối, huấn luyện viên vẫn đưa đội đến chiến thắng.",
-    "synonyms": ["critic", "opponent", "adversary", "faultfinder"]
+    "synonyms": ["critic", "opponent", "adversary", "faultfinder"],
+    "antonyms": ["supporter", "advocate", "defender", "proponent"]
   },
   {
     "id": 67,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "revocable",
     "pos": "adj",
     "ipa": "/ˈrevəkəbl/",
     "meaning": "có thể thu hồi, có thể hủy bỏ",
-    "extra_meaning": "có quyền rút lại quyết định/giấy phép (trái nghĩa: irrevocable)",
+    "extra_meaning": "có quyền rút lại quyết định/giấy phép",
     "example_en": "The offer is revocable at any time before signing.",
     "example_vi": "Lời đề nghị này có thể bị thu hồi bất cứ lúc nào trước khi ký kết.",
-    "synonyms": ["reversible", "cancelable", "repealable", "voidable"]
+    "synonyms": ["reversible", "cancelable", "repealable", "voidable"],
+    "antonyms": ["irrevocable", "permanent", "binding", "irreversible"]
   },
   {
     "id": 68,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "formal",
     "pos": "adj",
     "ipa": "/ˈfɔːrml/",
@@ -821,11 +850,12 @@
     "extra_meaning": "có quy củ, bài bản (formal education: giáo dục chính quy)",
     "example_en": "You should wear formal attire to the graduation ceremony.",
     "example_vi": "Bạn nên mặc trang phục trang trọng đến buổi lễ tốt nghiệp.",
-    "synonyms": ["official", "ceremonial", "conventional", "proper"]
+    "synonyms": ["official", "ceremonial", "conventional", "proper"],
+    "antonyms": ["informal", "casual", "unofficial", "relaxed"]
   },
   {
     "id": 69,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "leakage",
     "pos": "n",
     "ipa": "/ˈliːkɪdʒ/",
@@ -833,11 +863,12 @@
     "extra_meaning": "lượng chất lỏng/khí thoát ra ngoài hoặc thông tin mật bị lọt ra",
     "example_en": "Technicians quickly fixed the gas leakage in the pipe.",
     "example_vi": "Các kỹ thuật viên đã nhanh chóng sửa chỗ rò rỉ khí gas trong đường ống.",
-    "synonyms": ["leak", "seepage", "escape", "spill"]
+    "synonyms": ["leak", "seepage", "escape", "spill"],
+    "antonyms": ["containment", "retention", "sealing", "confinement"]
   },
   {
     "id": 70,
-    "category": "Từ vựng nâng cao",
+    "category": "Từ vựng bình thường",
     "word": "inherit",
     "pos": "v",
     "ipa": "/ɪnˈherɪt/",
@@ -845,6 +876,7 @@
     "extra_meaning": "nhận tài sản, đặc điểm sinh học hoặc truyền thống từ thế hệ trước",
     "example_en": "She inherited her love of music from her father.",
     "example_vi": "Cô ấy thừa hưởng tình yêu âm nhạc từ cha mình.",
-    "synonyms": ["be bequeathed", "come into", "derive", "receive"]
+    "synonyms": ["be bequeathed", "come into", "derive", "receive"],
+    "antonyms": ["bequeath", "leave behind", "earn", "forfeit"]
   }
 ]
