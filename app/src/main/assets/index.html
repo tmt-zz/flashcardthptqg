@@ -13,6 +13,8 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
       --green: #22c55e;
       --amber: #f59e0b;
       --red: #ef4444;
@@ -27,6 +29,8 @@
       --muted: #475569;
       --accent: #0284c7;
       --accent-soft: rgba(2, 132, 199, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.1);
       --border: rgba(15, 23, 42, 0.1);
       --shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
     }
@@ -75,12 +79,51 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Filter pills */
+    /* 3-Category Section Cards */
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .section-card.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .section-ico { font-size: 18px; line-height: 1; }
+    .section-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .section-count {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .section-card.active .section-count { color: var(--accent); }
+
+    /* Quick Filter Pills */
     .filters {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 8px;
+      padding-bottom: 6px;
       scrollbar-width: none;
     }
     .filters::-webkit-scrollbar { display: none; }
@@ -91,7 +134,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -115,7 +158,7 @@
       background: var(--surface-2);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .progress-fill {
       height: 100%;
@@ -124,8 +167,8 @@
       transition: width 0.25s ease;
     }
 
-    /* 3D Flashcard using Grid to prevent clipping on accordion open */
-    .card-scene { perspective: 1200px; margin-bottom: 16px; }
+    /* 3D Flashcard */
+    .card-scene { perspective: 1200px; margin-bottom: 14px; }
     .card-inner {
       display: grid;
       transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
@@ -140,7 +183,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 22px 20px;
+      padding: 20px 18px;
       min-height: 310px;
       box-shadow: var(--shadow);
       display: flex;
@@ -164,7 +207,7 @@
       background: var(--accent-soft);
       color: var(--accent);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
     .status-dot {
       font-size: 12px;
@@ -177,7 +220,7 @@
 
     .word-block { text-align: center; margin: 10px 0 14px; }
     .word-text {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 800;
       line-height: 1.25;
       margin: 0;
@@ -215,7 +258,7 @@
       border-left: 3px solid var(--accent);
       border-radius: 10px;
       padding: 12px 14px;
-      margin-top: 14px;
+      margin-top: 12px;
       text-align: left;
     }
     .example-label {
@@ -239,38 +282,38 @@
 
     /* Back face meaning */
     .meaning-main {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       line-height: 1.35;
       color: var(--text);
-      margin: 4px 0 8px;
+      margin: 4px 0 6px;
     }
     .meaning-extra {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
       line-height: 1.5;
-      margin: 0 0 12px;
+      margin: 0 0 10px;
     }
     .note-box {
-      font-size: 13px;
+      font-size: 12.5px;
       background: rgba(245, 158, 11, 0.12);
       border: 1px solid rgba(245, 158, 11, 0.3);
       color: var(--amber);
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       line-height: 1.45;
     }
 
-    /* Synonyms Accordion with rotating arrow */
-    .syn-accordion {
+    /* Accordion (Synonyms & Antonyms) */
+    .accordion {
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
       background: var(--surface-2);
-      margin-top: 8px;
+      margin-top: 10px;
     }
-    .syn-toggle {
+    .accordion-toggle {
       width: 100%;
       background: transparent;
       border: none;
@@ -283,22 +326,22 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .syn-arrow {
+    .accordion-arrow {
       display: inline-block;
       transition: transform 0.25s ease;
       font-size: 13px;
       color: var(--accent);
     }
-    .syn-accordion.open .syn-arrow {
+    .accordion.open .accordion-arrow {
       transform: rotate(90deg);
     }
-    .syn-content {
+    .accordion-content {
       display: none;
       padding: 0 14px 12px;
       border-top: 1px solid var(--border);
     }
-    .syn-accordion.open .syn-content { display: block; }
-    .syn-tags {
+    .accordion.open .accordion-content { display: block; }
+    .tag-list {
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
@@ -312,6 +355,24 @@
       border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
+      cursor: pointer;
+    }
+    /* Antonym Distinct Style */
+    .accordion.antonym {
+      border-color: rgba(251, 113, 133, 0.3);
+    }
+    .accordion.antonym .accordion-arrow {
+      color: var(--rose);
+    }
+    .ant-tag {
+      background: var(--rose-soft);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      color: var(--rose);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     /* Controls */
@@ -319,12 +380,12 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .btn {
       border: none;
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 12px 14px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -353,9 +414,10 @@
       border-radius: 18px;
       padding: 20px;
       box-shadow: var(--shadow);
+      margin-top: 8px;
     }
     .quiz-word { font-size: 24px; font-weight: 800; text-align: center; margin: 10px 0 4px; }
-    .quiz-ipa { text-align: center; color: var(--muted); font-size: 13.5px; margin-bottom: 16px; }
+    .quiz-ipa { text-align: center; color: var(--muted); font-size: 13.5px; margin-bottom: 14px; }
     .quiz-opts { display: flex; flex-direction: column; gap: 10px; }
     .quiz-opt {
       text-align: left;
@@ -381,7 +443,7 @@
       background: var(--surface);
       color: var(--text);
       font-size: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .word-item {
       background: var(--surface);
@@ -393,9 +455,20 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
+      cursor: pointer;
     }
     .word-item h4 { margin: 0 0 4px; font-size: 15.5px; }
     .word-item p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+    .word-item-cat {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
 
     /* Sync View */
     .panel {
@@ -479,7 +552,11 @@
   <main>
     <!-- TAB 1: FLASHCARD -->
     <section id="view-cards" class="view active">
+      <!-- 3 MỤC CHÍNH -->
+      <div class="section-grid" id="sectionGrid"></div>
+      <!-- BỘ LỌC PHỤ -->
       <div class="filters" id="filterBar"></div>
+
       <div class="progress-row">
         <span id="counterText">0 / 0</span>
         <span id="statsText">Đã thuộc: 0</span>
@@ -488,7 +565,7 @@
 
       <div class="card-scene" id="cardScene">
         <div class="card-inner" id="cardInner">
-          <!-- FRONT -->
+          <!-- MẶT TRƯỚC -->
           <div class="card-face card-front">
             <div>
               <div class="card-top">
@@ -505,7 +582,7 @@
                   <button class="speak-btn" id="btnSpeakWord">🔊 Phát âm từ</button>
                 </div>
               </div>
-              <div class="example-box" id="frontExBox">
+              <div class="example-box">
                 <div class="example-label">
                   <span>Ví dụ</span>
                   <button class="speak-btn" id="btnSpeakEx" style="margin:0;padding:3px 8px;font-size:11px;">🔊 Nghe câu</button>
@@ -513,10 +590,10 @@
                 <p class="example-en" id="frontExEn"></p>
               </div>
             </div>
-            <div class="tap-hint">Chạm vào thẻ để xem nghĩa & từ đồng nghĩa • Vuốt để chuyển thẻ</div>
+            <div class="tap-hint" id="frontHint">Chạm thẻ để xem nghĩa & đồng nghĩa • Vuốt ngang chuyển thẻ</div>
           </div>
 
-          <!-- BACK -->
+          <!-- MẶT SAU -->
           <div class="card-face card-back">
             <div>
               <div class="card-top">
@@ -532,14 +609,25 @@
                 <p class="example-vi" id="backExVi"></p>
               </div>
 
-              <!-- SYNONYMS ACCORDION -->
-              <div class="syn-accordion" id="synAccordion">
-                <button class="syn-toggle" id="synToggle" type="button">
+              <!-- MỤC TỪ ĐỒNG NGHĨA (Có ở cả 3 mục) -->
+              <div class="accordion" id="synAccordion">
+                <button class="accordion-toggle" id="synToggle" type="button">
                   <span>Từ đồng nghĩa</span>
-                  <span class="syn-arrow">▶</span>
+                  <span class="accordion-arrow">▶</span>
                 </button>
-                <div class="syn-content">
-                  <div class="syn-tags" id="synTags"></div>
+                <div class="accordion-content">
+                  <div class="tag-list" id="synTags"></div>
+                </div>
+              </div>
+
+              <!-- MỤC TỪ TRÁI NGHĨA (Chỉ hiện ở Từ vựng bình thường) -->
+              <div class="accordion antonym" id="antAccordion" style="display:none;">
+                <button class="accordion-toggle" id="antToggle" type="button">
+                  <span>Từ trái nghĩa</span>
+                  <span class="accordion-arrow">▶</span>
+                </button>
+                <div class="accordion-content">
+                  <div class="tag-list" id="antTags"></div>
                 </div>
               </div>
             </div>
@@ -554,13 +642,14 @@
       </div>
       <div class="nav-row">
         <button class="btn btn-nav" id="btnPrev">← Trước</button>
-        <button class="btn btn-nav" id="btnFlip" style="padding:13px 18px;">🔄 Lật</button>
+        <button class="btn btn-nav" id="btnFlip" style="padding:12px 18px;">🔄 Lật</button>
         <button class="btn btn-nav" id="btnNext">Tiếp →</button>
       </div>
     </section>
 
     <!-- TAB 2: QUIZ -->
     <section id="view-quiz" class="view">
+      <div class="filters" id="quizFilterBar"></div>
       <div class="progress-row">
         <span id="quizScore">Điểm: 0 / 0</span>
         <button class="pill active" id="btnNewQuiz">Câu mới</button>
@@ -578,6 +667,7 @@
 
     <!-- TAB 3: LIST -->
     <section id="view-list" class="view">
+      <div class="filters" id="listFilterBar"></div>
       <input class="search-input" id="searchInput" type="search" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt..." />
       <div id="wordListContainer"></div>
     </section>
@@ -586,12 +676,12 @@
     <section id="view-sync" class="view">
       <div class="panel">
         <h3>Đồng bộ từ vựng qua mạng (GitHub)</h3>
-        <p>Dán đường dẫn <b>Raw URL</b> của file <code>vocab.json</code> trên GitHub vào đây. Sau này chỉ cần thêm từ mới vào file trên GitHub rồi bấm đồng bộ, không cần build lại APK.</p>
+        <p>Dán đường dẫn <b>Raw URL</b> của file <code>vocab.json</code> trên GitHub vào đây. Sau này chỉ cần cập nhật từ mới trên GitHub rồi bấm đồng bộ, không cần build lại APK.</p>
         <input class="search-input" id="syncUrlInput" type="url" placeholder="https://raw.githubusercontent.com/user/repo/main/app/src/main/assets/vocab.json" />
         <button class="btn-primary" id="btnSyncNow">☁️ Đồng bộ ngay</button>
       </div>
       <div class="panel">
-        <h3>Thống kê học tập</h3>
+        <h3>Thống kê theo 3 mục</h3>
         <p id="syncStatsInfo">Tổng số thẻ: 0</p>
         <button class="btn btn-forgot" id="btnResetProgress" style="width:100%;">Đặt lại trạng thái Đã thuộc / Hay quên</button>
       </div>
@@ -608,10 +698,22 @@
   </nav>
 
   <script>
+    const CAT_NORMAL = 'Từ vựng bình thường';
+    const CAT_CONJ = 'Liên từ';
+    const CAT_PHRASAL = 'Cụm động từ & Cấu trúc';
+
+    const MAIN_SECTIONS = [
+      { key: CAT_NORMAL, short: 'Từ vựng\nbình thường', ico: '📚' },
+      { key: CAT_CONJ, short: 'Liên từ', ico: '🔗' },
+      { key: CAT_PHRASAL, short: 'Cụm động từ\n& Cấu trúc', ico: '⚡' }
+    ];
+
     let allVocab = [];
     let deck = [];
     let currentIndex = 0;
-    let currentFilter = 'ALL';
+    let currentFilter = CAT_NORMAL;
+    let quizFilter = 'ALL';
+    let listFilter = 'ALL';
     let progress = JSON.parse(localStorage.getItem('vocab_progress_v1') || '{}');
     let syncUrl = localStorage.getItem('vocab_sync_url') || '';
     let quizCorrect = 0, quizTotal = 0, currentQuizItem = null, quizLocked = false;
@@ -641,7 +743,7 @@
     }
 
     async function initData() {
-      const cached = localStorage.getItem('vocab_remote_cache');
+      const cached = localStorage.getItem('vocab_remote_cache_v2');
       if (cached) {
         try { allVocab = JSON.parse(cached); } catch (e) {}
       }
@@ -656,23 +758,42 @@
         }
       }
       $('syncUrlInput').value = syncUrl;
-      buildFilters();
-      applyFilter('ALL');
+      applyFilter(CAT_NORMAL);
+      buildQuizFilters();
+      buildListFilters();
       renderList();
       updateStatsInfo();
       if (syncUrl) syncFromRemote(true);
     }
 
-    function buildFilters() {
-      const cats = ['ALL', 'FORGOT', ...new Set(allVocab.map(v => v.category))];
-      const labels = { ALL: 'Tất cả', FORGOT: 'Hay quên / Chưa thuộc' };
+    function buildSectionControls() {
+      const grid = $('sectionGrid');
+      grid.innerHTML = '';
+      MAIN_SECTIONS.forEach(sec => {
+        const items = allVocab.filter(v => v.category === sec.key);
+        const known = items.filter(v => progress[v.id] === 'known').length;
+        const card = document.createElement('div');
+        card.className = 'section-card' + (currentFilter === sec.key ? ' active' : '');
+        card.innerHTML = `
+          <div class="section-ico">${sec.ico}</div>
+          <div class="section-title">${sec.short.replace('\n', '<br>')}</div>
+          <div class="section-count">${known}/${items.length} từ</div>
+        `;
+        card.onclick = () => applyFilter(sec.key);
+        grid.appendChild(card);
+      });
+
+      const quickOpts = [
+        { key: 'ALL', label: `Tất cả (${allVocab.length})` },
+        { key: 'FORGOT', label: '🔁 Hay quên / Chưa thuộc' }
+      ];
       const bar = $('filterBar');
       bar.innerHTML = '';
-      cats.forEach(c => {
+      quickOpts.forEach(opt => {
         const b = document.createElement('button');
-        b.className = 'pill' + (c === currentFilter ? ' active' : '');
-        b.textContent = labels[c] || c;
-        b.onclick = () => applyFilter(c);
+        b.className = 'pill' + (currentFilter === opt.key ? ' active' : '');
+        b.textContent = opt.label;
+        b.onclick = () => applyFilter(opt.key);
         bar.appendChild(b);
       });
     }
@@ -688,24 +809,27 @@
         deck = allVocab.filter(v => v.category === cat);
       }
       currentIndex = 0;
-      buildFilters();
+      buildSectionControls();
       renderCard();
     }
 
     function renderCard() {
       $('cardInner').classList.remove('flipped');
       $('synAccordion').classList.remove('open');
+      $('antAccordion').classList.remove('open');
 
-      const knownCount = allVocab.filter(v => progress[v.id] === 'known').length;
-      $('statsText').textContent = `Đã thuộc: ${knownCount}/${allVocab.length}`;
+      const knownInDeck = deck.filter(v => progress[v.id] === 'known').length;
+      $('statsText').textContent = `Đã thuộc mục này: ${knownInDeck}/${deck.length}`;
 
       if (!deck.length) {
         $('counterText').textContent = '0 / 0';
         $('progressFill').style.width = '0%';
+        $('frontCat').textContent = 'HOÀN THÀNH';
+        $('frontStatus').textContent = '';
         $('wordText').textContent = 'Đã thuộc hết mục này!';
         $('posText').textContent = '';
         $('ipaText').textContent = '';
-        $('frontExEn').textContent = 'Chuyển sang bộ từ khác để tiếp tục luyện tập.';
+        $('frontExEn').textContent = 'Chọn một trong 3 mục ở trên để tiếp tục ôn luyện.';
         return;
       }
 
@@ -723,6 +847,11 @@
       $('backExVi').textContent = item.example_vi;
       $('meaningMain').textContent = item.meaning;
       $('meaningExtra').textContent = item.extra_meaning ? 'Mở rộng: ' + item.extra_meaning : '';
+
+      const isNormalVocab = item.category === CAT_NORMAL;
+      $('frontHint').textContent = isNormalVocab
+        ? 'Chạm thẻ xem nghĩa, đồng nghĩa & trái nghĩa • Vuốt ngang đổi thẻ'
+        : 'Chạm thẻ xem nghĩa & từ đồng nghĩa • Vuốt ngang đổi thẻ';
 
       if (item.note) {
         $('noteBox').style.display = 'block';
@@ -744,6 +873,7 @@
         stEl.className = 'status-dot';
       }
 
+      // Render Synonyms (có ở cả 3 mục)
       const synBox = $('synTags');
       synBox.innerHTML = '';
       if (item.synonyms && item.synonyms.length) {
@@ -758,6 +888,22 @@
       } else {
         $('synAccordion').style.display = 'none';
       }
+
+      // Render Antonyms (CHỈ hiện ở Từ vựng bình thường)
+      const antBox = $('antTags');
+      antBox.innerHTML = '';
+      if (isNormalVocab && item.antonyms && item.antonyms.length) {
+        $('antAccordion').style.display = 'block';
+        item.antonyms.forEach(a => {
+          const tag = document.createElement('span');
+          tag.className = 'ant-tag';
+          tag.textContent = a;
+          tag.onclick = (e) => { e.stopPropagation(); speakText(a); };
+          antBox.appendChild(tag);
+        });
+      } else {
+        $('antAccordion').style.display = 'none';
+      }
     }
 
     function markStatus(status) {
@@ -766,6 +912,7 @@
       progress[item.id] = status;
       localStorage.setItem('vocab_progress_v1', JSON.stringify(progress));
       showToast(status === 'known' ? 'Đã đánh dấu: Thuộc ✅' : 'Đã đưa vào nhóm Hay quên 🔁');
+      buildSectionControls();
       updateStatsInfo();
       nextCard();
     }
@@ -784,11 +931,19 @@
     // Card interactions
     $('cardInner').onclick = () => $('cardInner').classList.toggle('flipped');
     $('btnFlip').onclick = () => $('cardInner').classList.toggle('flipped');
+
     $('synToggle').onclick = (e) => {
       e.stopPropagation();
       $('synAccordion').classList.toggle('open');
     };
     $('synAccordion').onclick = (e) => e.stopPropagation();
+
+    $('antToggle').onclick = (e) => {
+      e.stopPropagation();
+      $('antAccordion').classList.toggle('open');
+    };
+    $('antAccordion').onclick = (e) => e.stopPropagation();
+
     $('btnSpeakWord').onclick = (e) => { e.stopPropagation(); if (deck[currentIndex]) speakText(deck[currentIndex].word); };
     $('btnSpeakBack').onclick = (e) => { e.stopPropagation(); if (deck[currentIndex]) speakText(deck[currentIndex].word); };
     $('btnSpeakEx').onclick = (e) => { e.stopPropagation(); if (deck[currentIndex]) speakText(deck[currentIndex].example_en); };
@@ -806,8 +961,8 @@
       renderCard();
       showToast('Đã xáo trộn thẻ 🔀');
     };
-    
-    // Swipe gesture (chỉ nhận vuốt ngang rõ rệt, tránh cuộn dọc bị nhầm)
+
+    // Swipe gesture (đã sửa lỗi cuộn dọc bị nhảy nhầm thẻ cuối)
     let touchStartX = 0, touchStartY = 0;
     $('cardScene').addEventListener('touchstart', e => {
       touchStartX = e.changedTouches[0].screenX;
@@ -832,11 +987,35 @@
       localStorage.setItem('vocab_theme', isLight ? 'light' : 'dark');
     };
 
-    // Quiz
+    // Quiz with 3-section filter
+    function buildQuizFilters() {
+      const opts = [
+        { key: 'ALL', label: 'Tất cả' },
+        { key: CAT_NORMAL, label: 'Từ vựng bình thường' },
+        { key: CAT_CONJ, label: 'Liên từ' },
+        { key: CAT_PHRASAL, label: 'Cụm động từ & Cấu trúc' }
+      ];
+      const bar = $('quizFilterBar');
+      bar.innerHTML = '';
+      opts.forEach(o => {
+        const b = document.createElement('button');
+        b.className = 'pill' + (quizFilter === o.key ? ' active' : '');
+        b.textContent = o.label;
+        b.onclick = () => {
+          quizFilter = o.key;
+          buildQuizFilters();
+          loadQuizQuestion();
+        };
+        bar.appendChild(b);
+      });
+    }
+
     function loadQuizQuestion() {
-      if (allVocab.length < 4) return;
+      let pool = quizFilter === 'ALL' ? [...allVocab] : allVocab.filter(v => v.category === quizFilter);
+      if (pool.length < 4) pool = [...allVocab];
+      if (pool.length < 4) return;
+
       quizLocked = false;
-      const pool = [...allVocab];
       const ans = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
       currentQuizItem = ans;
       const distractors = [];
@@ -875,14 +1054,39 @@
     $('btnNewQuiz').onclick = loadQuizQuestion;
     $('btnSpeakQuiz').onclick = () => { if (currentQuizItem) speakText(currentQuizItem.word); };
 
-    // List
+    // List with 3-section filter
+    function buildListFilters() {
+      const opts = [
+        { key: 'ALL', label: 'Tất cả' },
+        { key: CAT_NORMAL, label: 'Từ vựng bình thường' },
+        { key: CAT_CONJ, label: 'Liên từ' },
+        { key: CAT_PHRASAL, label: 'Cụm động từ & Cấu trúc' }
+      ];
+      const bar = $('listFilterBar');
+      bar.innerHTML = '';
+      opts.forEach(o => {
+        const b = document.createElement('button');
+        b.className = 'pill' + (listFilter === o.key ? ' active' : '');
+        b.textContent = o.label;
+        b.onclick = () => {
+          listFilter = o.key;
+          buildListFilters();
+          renderList($('searchInput').value);
+        };
+        bar.appendChild(b);
+      });
+    }
+
     function renderList(keyword = '') {
       const q = keyword.trim().toLowerCase();
-      const filtered = allVocab.filter(v =>
-        v.word.toLowerCase().includes(q) ||
-        v.meaning.toLowerCase().includes(q) ||
-        (v.extra_meaning || '').toLowerCase().includes(q)
-      );
+      const filtered = allVocab.filter(v => {
+        const matchCat = listFilter === 'ALL' || v.category === listFilter;
+        const matchText = !q ||
+          v.word.toLowerCase().includes(q) ||
+          v.meaning.toLowerCase().includes(q) ||
+          (v.extra_meaning || '').toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
       const wrap = $('wordListContainer');
       wrap.innerHTML = '';
       filtered.forEach(item => {
@@ -890,6 +1094,7 @@
         div.className = 'word-item';
         div.innerHTML = `
           <div style="flex:1">
+            <span class="word-item-cat">${item.category}</span>
             <h4>${item.word} <span style="font-weight:500;font-size:12px;color:var(--accent)">${item.ipa || ''}</span></h4>
             <p><b>${item.meaning}</b>${item.extra_meaning ? ' • ' + item.extra_meaning : ''}</p>
           </div>
@@ -898,7 +1103,7 @@
         div.querySelector('button').onclick = (e) => { e.stopPropagation(); speakText(item.word); };
         div.onclick = () => {
           switchTab('cards');
-          applyFilter('ALL');
+          applyFilter(item.category);
           currentIndex = deck.findIndex(x => x.id === item.id);
           if (currentIndex < 0) currentIndex = 0;
           renderCard();
@@ -918,11 +1123,11 @@
         const data = await res.json();
         if (!Array.isArray(data) || !data.length) throw new Error('Dữ liệu không hợp lệ');
         allVocab = data;
-        localStorage.setItem('vocab_remote_cache', JSON.stringify(data));
+        localStorage.setItem('vocab_remote_cache_v2', JSON.stringify(data));
         localStorage.setItem('vocab_sync_url', url);
         syncUrl = url;
-        applyFilter('ALL');
-        renderList();
+        applyFilter(currentFilter);
+        renderList($('searchInput').value);
         updateStatsInfo();
         if (!silent) showToast(`Đồng bộ thành công ${data.length} từ ☁️`);
       } catch (e) {
@@ -933,6 +1138,7 @@
     $('btnResetProgress').onclick = () => {
       progress = {};
       localStorage.removeItem('vocab_progress_v1');
+      buildSectionControls();
       renderCard();
       updateStatsInfo();
       showToast('Đã đặt lại tiến độ học');
@@ -941,7 +1147,14 @@
     function updateStatsInfo() {
       const k = allVocab.filter(v => progress[v.id] === 'known').length;
       const f = allVocab.filter(v => progress[v.id] === 'forgot').length;
-      $('syncStatsInfo').textContent = `Tổng số thẻ: ${allVocab.length} • Đã thuộc: ${k} • Hay quên: ${f}`;
+      const c1 = allVocab.filter(v => v.category === CAT_NORMAL).length;
+      const c2 = allVocab.filter(v => v.category === CAT_CONJ).length;
+      const c3 = allVocab.filter(v => v.category === CAT_PHRASAL).length;
+      $('syncStatsInfo').innerHTML =
+        `Tổng: <b>${allVocab.length} từ</b> (Đã thuộc: ${k} • Hay quên: ${f})<br>` +
+        `• Từ vựng bình thường: ${c1} từ<br>` +
+        `• Liên từ: ${c2} từ<br>` +
+        `• Cụm động từ & Cấu trúc: ${c3} từ`;
     }
 
     // Tabs
